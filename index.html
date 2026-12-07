@@ -92,8 +92,8 @@
   <!-- 2. 過數位香火爐儀式畫面 -->
   <div id="ritual-screen">
     <div class="ritual-card">
-      <div class="ritual-title" id="secret-trigger">大甲鎮瀾宮過爐儀式</div>
-      <div class="ritual-desc" id="ritual-status">正在感應您與大甲鎮瀾宮的距離，請允許手機定位權限...</div>
+      <div class="ritual-title" id="secret-trigger">西螺 福興宮過爐儀式</div>
+      <div class="ritual-desc" id="ritual-status">正在感應您與西螺 福興宮的距離，請允許手機定位權限...</div>
       <div class="circle-counter" id="circle-text"></div>
       <div class="degree-hint" id="degree-text"></div>
       <button id="action-btn" class="btn" style="font-size:18px; padding:12px 28px;">開始感應過爐</button>
@@ -115,10 +115,10 @@
   </div>
 
   <script>
-    // 大甲鎮瀾宮座標與容許半徑(公尺)
+    // 西螺 福興宮座標與容許半徑(公尺)
     const TEMPLE_LAT = 23.801775;
     const TEMPLE_LNG = 120.461208;
-    const ALLOWED_RADIUS = 150; 
+    const ALLOWED_RADIUS = 120; 
 
     let deferredPrompt;
     let isAtTemple = false;
@@ -193,7 +193,7 @@
         if (dist <= ALLOWED_RADIUS) {
           unlockCircling();
         } else {
-          statusText.innerHTML = `您目前距離大甲鎮瀾宮約 <b>${dist} 公尺</b>。<br><br>請親臨聖殿香爐前，再點擊下方按鈕感應過爐！`;
+          statusText.innerHTML = `請親臨 西螺 福興宮 聖殿香爐前，再點擊下方按鈕感應過爐！`;
           actionBtn.innerText = "重新偵測位置";
           actionBtn.onclick = checkLocation;
         }
@@ -205,7 +205,7 @@
     // 抵達現場，啟動空中繞圈感應
     function unlockCircling() {
       isAtTemple = true;
-      statusText.innerHTML = `已抵達大甲鎮瀾宮聖殿！<br>請將手機平放（螢幕朝上），在空中畫圓<b>繞 ${TARGET_CIRCLES} 圈</b>過爐加持！`;
+      statusText.innerHTML = `<br>請將手機平放（螢幕朝上），在空中畫圓<b>繞 ${TARGET_CIRCLES} 圈</b>過爐加持！`;
       circleText.innerText = `已繞：0 / ${TARGET_CIRCLES} 圈`;
       degreeText.innerText = "目前轉動角度：0°";
       actionBtn.innerText = "點此啟動過爐感應";
@@ -259,7 +259,7 @@
             if (completedCircles >= TARGET_CIRCLES) {
               window.removeEventListener('deviceorientation', handleOrientation);
               localStorage.setItem('mazu_blessed', 'true');
-              statusText.innerHTML = "<b>過爐圓滿！</b><br>大甲媽祖平安符已啟靈護佑。";
+              statusText.innerHTML = "<b>過爐圓滿！</b><br>太平媽祖平安符已啟靈護佑。";
               circleText.innerText = "✨ 庇佑隨身 ✨";
               degreeText.innerText = "";
               if (navigator.vibrate) navigator.vibrate([200, 100, 400]); // 完成長震動
@@ -279,7 +279,7 @@
       });
     }
 
-    // 測試小機關：在家裡連續點擊標題「大甲鎮瀾宮過爐儀式」5下，可直接模擬抵達現場測試繞圈
+    // 測試小機關：在家裡連續點擊標題「西螺 福興宮過爐儀式」5下，可直接模擬抵達現場測試繞圈
     document.getElementById('secret-trigger').addEventListener('click', () => {
       secretClicks++;
       if (secretClicks >= 5) {
